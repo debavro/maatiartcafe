@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maati Art Cafe — Kalyani</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{--clay:#c4714a;--terracotta:#b85c35;--earth:#7a4f2e;--cream:#f5ede0;--dark:#1e1208;--warm:#2d1a08;--leaf:#4a7a2e;--gold:#c9963a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--dark);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none;}
+  .cur{width:10px;height:10px;background:var(--clay);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+  .cur-r{width:32px;height:32px;border:1px solid rgba(196,113,74,.55);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .3s ease;}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:100;opacity:.28;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(30,18,8,.9),transparent);backdrop-filter:blur(4px);transition:padding .3s,background .3s;}
+  nav.sc{background:rgba(30,18,8,.97);padding:14px 48px;box-shadow:0 1px 0 rgba(196,113,74,.14);}
+  .nl{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:10px;}
+  .nl span{color:var(--clay);font-style:italic;}
+  .logo-img {width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(196,113,74,.3);}
+  .nls{display:flex;gap:32px;list-style:none;}
+  .nls a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,237,224,.58);text-decoration:none;transition:color .3s;}
+  .nls a:hover{color:var(--clay);}
+  .nbtn{background:var(--clay);color:var(--cream);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:10px 20px;text-decoration:none;transition:background .3s;}
+  .nbtn:hover{background:var(--terracotta);}
+
+  .hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:80px 20px;}
+  
+  /* NEW HERO BACKGROUND STYLES */
+  .hero-bg-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.45;}
+  .hbg-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(30,18,8,0.7) 0%, rgba(30,18,8,1) 100%);z-index:1;}
+  
+  .rng{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;}
+  .r1{width:480px;height:480px;border:1px solid rgba(196,113,74,.09);animation:sp 40s linear infinite;}
+  .r2{width:720px;height:720px;border:1px solid rgba(196,113,74,.05);animation:sp 65s linear infinite reverse;}
+  .r3{width:280px;height:280px;border:1px solid rgba(201,150,58,.08);animation:sp 25s linear infinite;}
+  @keyframes sp{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+  .htag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--clay);text-transform:uppercase;margin-bottom:24px;position:relative;z-index:2;opacity:0;animation:fu 1s ease .3s forwards;}
+  
+  /* NEW WELCOME TEXT */
+  .htit-welcome{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,46px);font-weight:400;font-style:italic;color:var(--clay);position:relative;z-index:2;opacity:0;animation:fu 1s ease .4s forwards;margin-bottom:-10px;}
+  
+  .htit{font-family:'Playfair Display',serif;font-size:clamp(56px,11vw,126px);font-weight:900;line-height:.88;color:var(--cream);position:relative;z-index:2;opacity:0;animation:fu 1s ease .5s forwards;letter-spacing:-.02em;}
+  .htit em{font-style:italic;color:var(--clay);display:block;}
+  .hsub{font-size:clamp(16px,2.4vw,21px);font-weight:300;font-style:italic;color:rgba(245,237,224,.6);margin-top:24px;margin-bottom:44px;position:relative;z-index:2;opacity:0;animation:fu 1s ease .7s forwards;letter-spacing:.05em;}
+  .hbtns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2;opacity:0;animation:fu 1s ease .9s forwards;}
+  
+  .bp{background:var(--clay);color:var(--cream);padding:14px 34px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background .3s,transform .2s;}
+  .bp:hover{background:var(--terracotta);transform:translateY(-2px);}
+  .bo{background:transparent;color:var(--cream);padding:14px 34px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border:1px solid rgba(245,237,224,.26);text-decoration:none;display:inline-block;transition:border-color .3s,transform .2s;backdrop-filter:blur(4px);}
+  .bo:hover{border-color:var(--clay);transform:translateY(-2px);}
+  .shint{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;opacity:0;animation:fi 1s ease 1.5s forwards;}
+  .sline{width:1px;height:56px;background:linear-gradient(to bottom,var(--clay),transparent);animation:pu 2s ease infinite;}
+  .slbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.3em;color:rgba(245,237,224,.4);text-transform:uppercase;}
+  @keyframes pu{0%,100%{opacity:.3}50%{opacity:1}}
+  @keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fi{from{opacity:0}to{opacity:1}}
+
+  /* ABOUT SECTION */
+  .about{padding:116px 48px;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:76px;align-items:center;}
+  .af{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,rgba(196,113,74,.11),rgba(74,122,46,.07));border:1px solid rgba(196,113,74,.17);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .af svg{width:66%;opacity:.62;}
+  .fc{position:absolute;width:26px;height:26px;border-color:var(--clay);border-style:solid;opacity:.45;}
+  .tl{top:11px;left:11px;border-width:1px 0 0 1px;}.tr{top:11px;right:11px;border-width:1px 1px 0 0;}.bl{bottom:11px;left:11px;border-width:0 0 1px 1px;}.br{bottom:11px;right:11px;border-width:0 1px 1px 0;}
+  .abadge{position:absolute;bottom:-16px;right:-16px;width:104px;height:104px;background:var(--clay);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);text-align:center;line-height:1.6;}
+  .abadge strong{font-size:19px;font-family:'Playfair Display',serif;letter-spacing:0;display:block;}
+  .slbl2{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--clay);text-transform:uppercase;margin-bottom:17px;}
+  .stit{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,50px);font-weight:700;line-height:1.1;margin-bottom:24px;color:var(--cream);}
+  .stit em{font-style:italic;color:var(--clay);}
+  .at{font-size:18px;line-height:1.8;color:rgba(245,237,224,.66);font-weight:300;margin-bottom:16px;}
+  .feats{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+  .feat{display:flex;align-items:center;gap:13px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;color:rgba(245,237,224,.52);text-transform:uppercase;}
+  .fi{width:30px;height:30px;border:1px solid rgba(196,113,74,.26);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+
+  /* GALLERY STYLES */
+  .gal-wrap{padding:20px 48px 96px;max-width:1180px;margin:0 auto;}
+  .gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:40px;}
+  .gal-item{position:relative;overflow:hidden;border:1px solid rgba(196,113,74,.13);aspect-ratio:4/5;background:rgba(196,113,74,.05);}
+  .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .gal-item:hover img{transform:scale(1.05);}
+  .gal-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(30,18,8,.95));padding:30px 20px 20px;text-align:center;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);transform:translateY(100%);transition:transform .4s ease;}
+  .gal-item:hover .gal-cap{transform:translateY(0);}
+
+  /* MENU STYLES */
+  .mwrap{background:var(--warm);padding:96px 48px;position:relative;overflow:hidden;}
+  .mwrap::before{content:'MENU';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-size:260px;font-weight:900;color:rgba(196,113,74,.022);white-space:nowrap;pointer-events:none;}
+  .mhdr{text-align:center;margin-bottom:54px;position:relative;z-index:1;}
+  .cnav{display:flex;gap:0;flex-wrap:wrap;justify-content:center;margin-bottom:50px;position:relative;z-index:1;}
+  .cbtn{padding:11px 21px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,237,224,.37);border:1px solid rgba(196,113,74,.13);background:none;cursor:none;transition:all .26s;border-right:none;}
+  .cbtn:last-child{border-right:1px solid rgba(196,113,74,.13);}
+  .cbtn.active,.cbtn:hover{color:var(--cream);background:var(--clay);border-color:var(--clay);}
+  .mpanel{display:none;position:relative;z-index:1;}
+  .mpanel.active{display:block;}
+  .msec{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);padding:10px 22px;margin-bottom:1px;display:flex;align-items:center;gap:8px;}
+  .msec.g{background:var(--leaf);}.msec.r{background:var(--terracotta);}.msec.b{background:var(--earth);}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1px;background:rgba(196,113,74,.07);margin-bottom:20px;}
+  .mi{background:var(--warm);padding:24px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;transition:background .26s;}
+  .mi:hover{background:rgba(196,113,74,.07);}
+  .min{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--cream);margin-bottom:4px;}
+  .mid{font-size:13px;color:rgba(245,237,224,.38);font-style:italic;line-height:1.5;}
+  .mip{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);white-space:nowrap;padding-top:2px;}
+  .mvars{display:flex;flex-direction:column;gap:3px;align-items:flex-end;}
+  .mvar{display:flex;gap:7px;align-items:center;}
+  .mvl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:rgba(245,237,224,.33);}
+  .mvp{font-family:'DM Mono',monospace;font-size:12px;color:var(--gold);}
+  .mnote{text-align:center;margin-top:28px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.17em;color:rgba(245,237,224,.27);position:relative;z-index:1;}
+
+  .iwrap{padding:96px 48px;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:76px;}
+  .htbl{width:100%;border-collapse:collapse;margin-top:20px;}
+  .htbl tr{border-bottom:1px solid rgba(196,113,74,.09);}
+  .htbl td{padding:13px 0;font-size:16px;color:rgba(245,237,224,.58);}
+  .htbl td:first-child{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,237,224,.36);}
+  .htbl td:last-child{text-align:right;color:var(--cream);}
+  .htbl tr.tod td{color:var(--clay);}
+  .opill{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:#7dba5a;text-transform:uppercase;margin-bottom:20px;}
+  .odot{width:8px;height:8px;background:#7dba5a;border-radius:50%;animation:bk 2s ease infinite;}
+  @keyframes bk{0%,100%{opacity:1}50%{opacity:.22}}
+  .acard{background:rgba(196,113,74,.055);border:1px solid rgba(196,113,74,.13);padding:32px;margin-top:20px;}
+  .alm{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--clay);text-transform:uppercase;margin-bottom:13px;}
+  .atxt{font-size:17px;color:rgba(245,237,224,.66);line-height:1.9;font-weight:300;}
+  .mlink{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--clay);text-decoration:none;border-bottom:1px solid rgba(196,113,74,.28);padding-bottom:2px;transition:border-color .3s;}
+  .mlink:hover{border-color:var(--clay);}
+  .srow{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap;}
+  .sbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border:1px solid rgba(196,113,74,.18);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:rgba(245,237,224,.52);text-decoration:none;transition:all .3s;}
+  .sbtn:hover{border-color:var(--clay);color:var(--clay);}
+
+  .vwrap{background:var(--warm);padding:86px 48px;position:relative;overflow:hidden;}
+  .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:52px auto 0;}
+  .vc{background:rgba(196,113,74,.07);border:1px solid rgba(196,113,74,.10);padding:34px 26px;text-align:center;transition:background .3s,transform .3s;}
+  .vc:hover{background:rgba(196,113,74,.11);transform:translateY(-4px);}
+  .vc.w{grid-column:span 2;display:flex;align-items:center;gap:30px;text-align:left;}
+  .vico{font-size:36px;margin-bottom:13px;display:block;}
+  .vc.w .vico{font-size:50px;margin-bottom:0;flex-shrink:0;}
+  .vt{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--cream);margin-bottom:8px;}
+  .vx{font-size:15px;color:rgba(245,237,224,.46);line-height:1.7;font-style:italic;}
+
+  /* TESTIMONIALS STYLES */
+  .testi-wrap{background:#120c05;padding:96px 48px;border-top:1px solid rgba(196,113,74,.08);text-align:center;}
+  .testi-hdr{margin-bottom:48px;}
+  .testi-sub{font-family:'Playfair Display',serif;font-style:italic;color:var(--earth);font-size:28px;margin-bottom:5px;}
+  .testi-tit{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,56px);font-weight:700;color:var(--cream);text-transform:uppercase;letter-spacing:2px;}
+  .testi-rating{margin-top:15px;font-family:'DM Mono',monospace;font-size:14px;color:var(--cream);letter-spacing:1px;}
+  .testi-stars{color:#fbbc04;font-size:20px;letter-spacing:4px;margin:8px 0;display:block;}
+  .testi-scroll{display:flex;gap:20px;overflow-x:auto;padding-bottom:24px;max-width:1180px;margin:0 auto;scroll-snap-type:x mandatory;}
+  .testi-scroll::-webkit-scrollbar{height:6px;}
+  .testi-scroll::-webkit-scrollbar-thumb{background:var(--clay);border-radius:4px;}
+  .testi-item{flex:0 0 auto;width:300px;background:rgba(255,255,255,0.02);border:1px solid rgba(196,113,74,.15);border-radius:8px;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;min-height:150px;overflow:hidden;}
+  .testi-item img{width:100%;height:auto;display:block;object-fit:contain;}
+  .testi-placeholder{font-family:'DM Mono',monospace;font-size:10px;color:rgba(245,237,224,.4);padding:20px;text-transform:uppercase;letter-spacing:1px;}
+
+  /* AMENITIES STYLES */
+  .am-wrap{padding:86px 48px;max-width:1180px;margin:0 auto;border-top:1px solid rgba(196,113,74,.08);}
+  .am-hdr{text-align:center;margin-bottom:48px;}
+  .am-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;}
+  .am-tit{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--clay);text-transform:uppercase;margin-bottom:14px;border-bottom:1px solid rgba(196,113,74,.15);padding-bottom:8px;}
+  .am-list{list-style:none;}
+  .am-list li{font-size:15px;color:rgba(245,237,224,.6);margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;font-weight:300;}
+  .am-list li::before{content:'✓';color:#7dba5a;font-size:12px;margin-top:2px;font-family:'DM Mono',monospace;}
+
+  footer{background:#0a0603;padding:60px 48px 38px;border-top:1px solid rgba(196,113,74,.13);}
+  .fin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;margin-bottom:48px;}
+  .flogo-img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:1px solid rgba(196,113,74,.3);}
+  .flogo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--cream);line-height:1;margin-bottom:11px;}
+  .flogo em{font-style:italic;color:var(--clay);}
+  .ftag{font-size:15px;color:rgba(245,237,224,.36);font-style:italic;margin-top:7px;line-height:1.7;max-width:265px;}
+  .fct{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--clay);margin-bottom:17px;}
+  .fcol ul{list-style:none;}
+  .fcol ul li{margin-bottom:9px;}
+  .fcol ul a{font-size:15px;color:rgba(245,237,224,.46);text-decoration:none;transition:color .3s;}
+  .fcol ul a:hover{color:var(--cream);}
+  .fbot{border-top:1px solid rgba(245,237,224,.04);padding-top:24px;max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .fcopy{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.13em;color:rgba(245,237,224,.2);text-transform:uppercase;}
+
+  .rev{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease;}
+  .rev.vis{opacity:1;transform:translateY(0);}
+
+  @media(max-width:768px){
+    nav{padding:17px 20px;} nav.sc{padding:12px 20px;}
+    .nls,.nbtn{display:none;}
+    .about{grid-template-columns:1fr;gap:40px;padding:68px 20px;}
+    .gal-wrap{padding:20px 20px 68px;}
+    .mwrap,.vwrap{padding:68px 20px;}
+    .iwrap{grid-template-columns:1fr;padding:68px 20px;}
+    .vgrid{grid-template-columns:1fr;}
+    .vc.w{grid-column:span 1;flex-direction:column;text-align:center;}
+    .testi-wrap{padding:68px 20px;}
+    .am-wrap{padding:68px 20px;}
+    .fin{grid-template-columns:1fr;gap:32px;}
+    footer{padding:40px 20px 28px;}
+    .cbtn{border-right:1px solid rgba(196,113,74,.13)!important;margin-bottom:6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cur" id="c"></div>
+<div class="cur-r" id="cr"></div>
+
+<nav id="nav">
+  <a href="#" class="nl">
+    <img src="PASTE_BASE64_STRING_FOR_LOGO_HERE" alt="Maati Art Cafe Logo" class="logo-img">
+    <span>Maati</span> Art Cafe
+  </a>
+  <ul class="nls">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#hours">Visit</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="https://www.instagram.com/maatiartcafe/" target="_blank" class="nbtn">Instagram</a>
+</nav>
+
+<section class="hero" id="home">
+  <img src="PASTE_BASE64_STRING_FOR_CAFE_FRONT_PICTURE_HERE" alt="Maati Art Cafe Front" class="hero-bg-img">
+  <div class="hbg-overlay"></div>
+  
+  <div class="rng r1"></div><div class="rng r2"></div><div class="rng r3"></div>
+  <p class="htag">☕ Multi-cuisine Restaurant & Art Cafe · Kalyani, West Bengal</p>
+  
+  <h2 class="htit-welcome">Welcome to</h2>
+  <h1 class="htit">Maati<em>Art Cafe</em></h1>
+  
+  <p class="hsub">Sip, Savor, and Create — escape into a world of art, flavors & tranquility</p>
+  <div class="hbtns">
+    <a href="#menu" class="bp">Explore Menu</a>
+    <a href="#hours" class="bo">Find Us</a>
+  </div>
+  <div class="shint"><span class="slbl">Scroll</span><div class="sline"></div></div>
+</section>
+
+<section class="about" id="about">
+  <div class="rev" style="position:relative;">
+    <div class="af">
+      <div class="fc tl"></div><div class="fc tr"></div><div class="fc bl"></div><div class="fc br"></div>
+      <svg viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M90 80 Q60 130 55 200 Q50 270 80 310 Q110 340 150 342 Q190 340 220 310 Q250 270 245 200 Q240 130 210 80" stroke="#c4714a" stroke-width="2.5" fill="rgba(196,113,74,0.08)"/>
+        <ellipse cx="150" cy="80" rx="60" ry="18" stroke="#c4714a" stroke-width="2" fill="rgba(196,113,74,0.12)"/>
+        <ellipse cx="150" cy="62" rx="38" ry="10" stroke="#c4714a" stroke-width="1.5" fill="none"/>
+        <ellipse cx="150" cy="325" rx="72" ry="20" stroke="#c4714a" stroke-width="2" fill="rgba(196,113,74,0.1)"/>
+        <ellipse cx="150" cy="150" rx="92" ry="14" stroke="#c4714a" stroke-width="1" fill="none" opacity="0.32"/>
+        <ellipse cx="150" cy="220" rx="94" ry="14" stroke="#c4714a" stroke-width="1" fill="none" opacity="0.32"/>
+        <ellipse cx="150" cy="280" rx="86" ry="12" stroke="#c4714a" stroke-width="1" fill="none" opacity="0.32"/>
+        <path d="M100 160 Q90 175 100 190 Q110 175 100 160Z" stroke="#4a7a2e" stroke-width="1.5" fill="rgba(74,122,46,0.18)"/>
+        <path d="M130 155 Q120 170 130 185 Q140 170 130 155Z" stroke="#4a7a2e" stroke-width="1.5" fill="rgba(74,122,46,0.18)"/>
+        <path d="M160 157 Q150 172 160 187 Q170 172 160 157Z" stroke="#4a7a2e" stroke-width="1.5" fill="rgba(74,122,46,0.18)"/>
+        <path d="M190 160 Q180 175 190 190 Q200 175 190 160Z" stroke="#4a7a2e" stroke-width="1.5" fill="rgba(74,122,46,0.18)"/>
+        <circle cx="120" cy="245" r="3" fill="#c9963a" opacity="0.45"/><circle cx="150" cy="240" r="3" fill="#c9963a" opacity="0.45"/><circle cx="180" cy="245" r="3" fill="#c9963a" opacity="0.45"/>
+        <path d="M135 45 Q130 30 138 15" stroke="#c4714a" stroke-width="1" fill="none" opacity="0.25" stroke-linecap="round"/>
+        <path d="M150 42 Q148 25 152 10" stroke="#c4714a" stroke-width="1" fill="none" opacity="0.25" stroke-linecap="round"/>
+        <path d="M165 45 Q170 30 162 15" stroke="#c4714a" stroke-width="1" fill="none" opacity="0.25" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="abadge"><strong>Art</strong>at every<br>sip</div>
+  </div>
+  <div class="rev">
+    <p class="slbl2">Our Story</p>
+    <h2 class="stit">Born from the <em>soil</em> of Kalyani</h2>
+    <p class="at">Maati — meaning earth in Bengali — is more than a name. It's a philosophy. Nestled inside Kalyani Stadium, beside the serene immersion ghat, we're a sanctuary where art, flavors, and tranquility meet.</p>
+    <p class="at">A true multi-cuisine destination — Chinese, Indian, Tandoor, and a dedicated Barista bar — welcoming students, artists, families, and dreamers alike.</p>
+    <div class="feats">
+      <div class="feat"><div class="fi">🎨</div>Art-themed interiors & creative atmosphere</div>
+      <div class="feat"><div class="fi">🍽️</div>Chinese · Indian · Tandoor · Barista</div>
+      <div class="feat"><div class="fi">🏟️</div>Inside Kalyani Stadium, beside the Ghat</div>
+      <div class="feat"><div class="fi">🌿</div>Warm, tranquil space for all occasions</div>
+    </div>
+  </div>
+</section>
+
+<section class="gal-wrap" id="gallery">
+  <div class="mhdr rev">
+    <p class="slbl2">A feast for the eyes</p>
+    <h2 class="stit" style="font-size:clamp(32px,4vw,50px);">Featured <em>Plates</em></h2>
+  </div>
+  <div class="gal-grid rev">
+    <div class="gal-item">
+      <img src="PASTE_BASE64_STRING_FOR_AGLIO_OGLIO_HERE" alt="Aglio Oglio">
+      <div class="gal-cap">Aglio Oglio</div>
+    </div>
+    <div class="gal-item">
+      <img src="PASTE_BASE64_STRING_FOR_ARRABIATA_HERE" alt="Pasta in Arrabiata Sauce">
+      <div class="gal-cap">Pasta in Arrabiata Sauce</div>
+    </div>
+    <div class="gal-item">
+      <img src="PASTE_BASE64_STRING_FOR_MUSHROOMS_HERE" alt="Continental Stuffed Mushrooms">
+      <div class="gal-cap">Continental Stuffed Mushrooms</div>
+    </div>
+  </div>
+</section>
+
+<section class="mwrap" id="menu">
+  <div class="mhdr rev">
+    <p class="slbl2">Multi-cuisine · 5% GST applicable</p>
+    <h2 class="stit" style="font-size:clamp(34px,5vw,56px);">The <em>Maati</em> Menu</h2>
+  </div>
+  <div class="cnav rev">
+    <button class="cbtn active" onclick="sc('barista',this)">☕ Barista</button>
+    <button class="cbtn" onclick="sc('chinese',this)">🍜 Chinese</button>
+    <button class="cbtn" onclick="sc('indian',this)">🍛 Indian</button>
+    <button class="cbtn" onclick="sc('tandoor',this)">🔥 Tandoor</button>
+    <button class="cbtn" onclick="sc('rice',this)">🍚 Rice & Dal</button>
+    <button class="cbtn" onclick="sc('side',this)">🍢 Side Dishes</button>
+  </div>
+
+  <div class="mpanel active" id="cat-barista">
+    <div class="msec b">☕ Hot Brew</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Espresso</div></div><div class="mip">₹ 69</div></div>
+      <div class="mi"><div><div class="min">Americano</div></div><div class="mip">₹ 89</div></div>
+      <div class="mi"><div><div class="min">Cafe Mocha</div></div><div class="mip">₹ 89</div></div>
+      <div class="mi"><div><div class="min">Cappuccino</div></div><div class="mip">₹ 99</div></div>
+      <div class="mi"><div><div class="min">Vanilla Cappuccino</div></div><div class="mip">₹ 129</div></div>
+      <div class="mi"><div><div class="min">Irish Coffee</div></div><div class="mip">₹ 149</div></div>
+    </div>
+    <div class="msec b">🧊 Cold Brew & Cold Coffee</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Iced Americano</div></div><div class="mip">₹ 139</div></div>
+      <div class="mi"><div><div class="min">Cranberry Cold Brew</div></div><div class="mip">₹ 189</div></div>
+      <div class="mi"><div><div class="min">Vietnamese Coffee</div></div><div class="mip">₹ 199</div></div>
+      <div class="mi"><div><div class="min">Ice Blended Cold Coffee</div></div><div class="mip">₹ 129</div></div>
+      <div class="mi"><div><div class="min">Choco Frappe</div></div><div class="mip">₹ 139</div></div>
+      <div class="mi"><div><div class="min">Iced Eskimo</div></div><div class="mip">₹ 155</div></div>
+    </div>
+    <div class="msec b">🍵 Iced Tea & Chai</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Peach Iced Tea</div></div><div class="mip">₹ 169</div></div>
+      <div class="mi"><div><div class="min">Lemon Iced Tea</div></div><div class="mip">₹ 149</div></div>
+      <div class="mi"><div><div class="min">Cha-e-Chumuk (Tea)</div></div><div class="mip">₹ 50</div></div>
+    </div>
+    <div class="msec b">🥤 Fresh Juice & Thick Shakes</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Watermelon Juice</div></div><div class="mip">₹ 129</div></div>
+      <div class="mi"><div><div class="min">Mousambi Juice</div></div><div class="mip">₹ 129</div></div>
+      <div class="mi"><div><div class="min">Fresh Mango Shake</div></div><div class="mip">₹ 179</div></div>
+      <div class="mi"><div><div class="min">Oreo Shake</div></div><div class="mip">₹ 189</div></div>
+      <div class="mi"><div><div class="min">Cold Chocolate</div></div><div class="mip">₹ 199</div></div>
+    </div>
+    <div class="msec b">🍹 Mocktails & Sodas</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Khatta Meetha Mango Mocktail</div></div><div class="mip">₹ 149</div></div>
+      <div class="mi"><div><div class="min">Virgin Mojito</div></div><div class="mip">₹ 129</div></div>
+      <div class="mi"><div><div class="min">Passion Fruit Mojito</div></div><div class="mip">₹ 149</div></div>
+      <div class="mi"><div><div class="min">Masala Soft Drinks</div></div><div class="mip">₹ 60</div></div>
+      <div class="mi"><div><div class="min">Fresh Lime Soda</div></div><div class="mip">₹ 60</div></div>
+      <div class="mi"><div><div class="min">Kiwi Green Apple Soda</div></div><div class="mip">₹ 149</div></div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="cat-chinese">
+    <div class="msec b">🍜 Soup</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Lemon Coriander Soup</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 99</span></div><div class="mvar"><span class="mvl">Non-Veg</span><span class="mvp">₹ 120</span></div></div></div>
+      <div class="mi"><div><div class="min">Manchow Soup</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 99</span></div><div class="mvar"><span class="mvl">Non-Veg</span><span class="mvp">₹ 120</span></div></div></div>
+      <div class="mi"><div><div class="min">Sweet Corn Soup</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 99</span></div><div class="mvar"><span class="mvl">Non-Veg</span><span class="mvp">₹ 120</span></div></div></div>
+      <div class="mi"><div><div class="min">Hot & Sour Soup</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 99</span></div><div class="mvar"><span class="mvl">Non-Veg</span><span class="mvp">₹ 120</span></div></div></div>
+      <div class="mi"><div><div class="min">Tom Yum Soup</div></div><div class="mvars"><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 130</span></div><div class="mvar"><span class="mvl">Prawn</span><span class="mvp">₹ 150</span></div></div></div>
+    </div>
+    <div class="msec g">🥦 Starters — Veg</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Crispy Chilli Baby Corn</div></div><div class="mip">₹ 220</div></div>
+      <div class="mi"><div><div class="min">American Corn Salt & Pepper</div></div><div class="mip">₹ 220</div></div>
+      <div class="mi"><div><div class="min">Mushroom Salt & Pepper</div></div><div class="mip">₹ 250</div></div>
+      <div class="mi"><div><div class="min">Chilli Basil Paneer (8pcs)</div></div><div class="mip">₹ 280</div></div>
+      <div class="mi"><div><div class="min">Chilli Paneer Dry (8pcs)</div></div><div class="mip">₹ 270</div></div>
+      <div class="mi"><div><div class="min">Shanghai Honey Potato</div></div><div class="mip">₹ 199</div></div>
+    </div>
+    <div class="msec r">🍗 Starters — Non-Veg</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Chicken Tikka-65 (6pcs)</div></div><div class="mip">₹ 299</div></div>
+      <div class="mi"><div><div class="min">Lat-Mai-Kai (6pcs)</div></div><div class="mip">₹ 290</div></div>
+      <div class="mi"><div><div class="min">Korean Chicken (6pcs)</div></div><div class="mip">₹ 290</div></div>
+      <div class="mi"><div><div class="min">Deviled Fish (6pcs)</div></div><div class="mip">₹ 330</div></div>
+      <div class="mi"><div><div class="min">Bar-Be-Que Fish Chinese Style (6pcs)</div></div><div class="mip">₹ 330</div></div>
+      <div class="mi"><div><div class="min">Shanghai Fish (6pcs)</div></div><div class="mip">₹ 330</div></div>
+      <div class="mi"><div><div class="min">Drums of Heaven (6pcs)</div></div><div class="mip">₹ 250</div></div>
+      <div class="mi"><div><div class="min">Chilli Basil Chicken (6pcs)</div></div><div class="mip">₹ 290</div></div>
+      <div class="mi"><div><div class="min">Pan Fried Chilli Fish (6pcs)</div></div><div class="mip">₹ 320</div></div>
+      <div class="mi"><div><div class="min">Chilli Basil Prawn (6pcs)</div></div><div class="mip">₹ 440</div></div>
+      <div class="mi"><div><div class="min">Prawn Salt & Pepper (6pcs)</div></div><div class="mip">₹ 430</div></div>
+      <div class="mi"><div><div class="min">Butter Garlic Prawn (6pcs)</div></div><div class="mip">₹ 430</div></div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="cat-indian">
+    <div class="msec g">🌿 Indian Cuisine — Veg</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Paneer Lababdar</div></div><div class="mip">₹ 270</div></div>
+      <div class="mi"><div><div class="min">Paneer Butter Masala</div></div><div class="mip">₹ 270</div></div>
+      <div class="mi"><div><div class="min">Mixed Vegetable</div></div><div class="mip">₹ 220</div></div>
+      <div class="mi"><div><div class="min">Vegetable Kolhapuri</div></div><div class="mip">₹ 230</div></div>
+      <div class="mi"><div><div class="min">Mushroom Matar Masala</div></div><div class="mip">₹ 250</div></div>
+      <div class="mi"><div><div class="min">Kadai Paneer</div></div><div class="mip">₹ 280</div></div>
+      <div class="mi"><div><div class="min">Sahi Paneer</div></div><div class="mip">₹ 280</div></div>
+      <div class="mi"><div><div class="min">Malai Kofta</div></div><div class="mip">₹ 270</div></div>
+      <div class="mi"><div><div class="min">Kashmiri Dum Aloo</div></div><div class="mip">₹ 250</div></div>
+    </div>
+    <div class="msec r">🍗 Indian Cuisine — Non-Veg</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Chicken Kassa (4pcs)</div></div><div class="mip">₹ 260</div></div>
+      <div class="mi"><div><div class="min">Kadai Chicken (4pcs)</div></div><div class="mip">₹ 270</div></div>
+      <div class="mi"><div><div class="min">Delhi Wala Butter Chicken (4pcs)</div></div><div class="mip">₹ 340</div></div>
+      <div class="mi"><div><div class="min">Chicken Tikka Masala / Lababdar (4pcs)</div></div><div class="mip">₹ 310</div></div>
+      <div class="mi"><div><div class="min">Chicken Reshmi Butter Masala (4pcs)</div></div><div class="mip">₹ 320</div></div>
+      <div class="mi"><div><div class="min">Fish Tikka Masala (4pcs)</div></div><div class="mip">₹ 360</div></div>
+      <div class="mi"><div><div class="min">Prawn Tawa Masala (2pcs)</div></div><div class="mip">₹ 440</div></div>
+      <div class="mi"><div><div class="min">Rara Chicken (4pcs)</div></div><div class="mip">₹ 300</div></div>
+      <div class="mi"><div><div class="min">Chicken Bharta</div></div><div class="mip">₹ 280</div></div>
+      <div class="mi"><div><div class="min">Mutton Kassa (4pcs)</div></div><div class="mip">₹ 450</div></div>
+      <div class="mi"><div><div class="min">Lal Maas — Mutton (4pcs)</div></div><div class="mip">₹ 450</div></div>
+      <div class="mi"><div><div class="min">Mutton Rogan Josh (4pcs)</div></div><div class="mip">₹ 450</div></div>
+      <div class="mi"><div><div class="min">Kadai Mutton (4pcs)</div></div><div class="mip">₹ 450</div></div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="cat-tandoor">
+    <div class="msec g">🌿 Tandoor — Veg</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Paneer Malai Tikka (6pcs)</div></div><div class="mip">₹ 260</div></div>
+      <div class="mi"><div><div class="min">Lalmirch Paneer Tikka (6pcs)</div></div><div class="mip">₹ 250</div></div>
+      <div class="mi"><div><div class="min">Kancha Lonka Paneer Tikka (6pcs)</div></div><div class="mip">₹ 260</div></div>
+      <div class="mi"><div><div class="min">Stuffed Tandoori Mushroom (6pcs)</div></div><div class="mip">₹ 250</div></div>
+      <div class="mi"><div><div class="min">Bharwan Tandoori Aloo (6pcs)</div></div><div class="mip">₹ 230</div></div>
+    </div>
+    <div class="msec r">🍗 Tandoor — Non-Veg</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Gandharaj Fish Tikka (6pcs)</div></div><div class="mip">₹ 350</div></div>
+      <div class="mi"><div><div class="min">Amritsari Fish Tikka (6pcs)</div></div><div class="mip">₹ 350</div></div>
+      <div class="mi"><div><div class="min">Tangdi Kebab (3pcs)</div></div><div class="mip">₹ 330</div></div>
+      <div class="mi"><div><div class="min">Delhi 6 Chicken Tikka (6pcs)</div></div><div class="mip">₹ 299</div></div>
+      <div class="mi"><div><div class="min">Murgh Reshmi Kebab (6pcs)</div></div><div class="mip">₹ 310</div></div>
+      <div class="mi"><div><div class="min">Hari Mirch Chicken Tikka (6pcs)</div></div><div class="mip">₹ 299</div></div>
+      <div class="mi"><div><div class="min">Fish Tikka (6pcs)</div></div><div class="mip">₹ 350</div></div>
+      <div class="mi"><div><div class="min">Tandoori Prawn (4pcs)</div></div><div class="mip">₹ 675</div></div>
+      <div class="mi"><div><div class="min">Tandoori Murgh</div><div class="mid">Half / Full</div></div><div class="mvars"><div class="mvar"><span class="mvl">Half</span><span class="mvp">₹ 270</span></div><div class="mvar"><span class="mvl">Full</span><span class="mvp">₹ 510</span></div></div></div>
+    </div>
+    <div class="msec b">🫓 Naan & Roti</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Tandoori Roti Plain</div></div><div class="mip">₹ 20</div></div>
+      <div class="mi"><div><div class="min">Tandoori Roti Butter</div></div><div class="mip">₹ 30</div></div>
+      <div class="mi"><div><div class="min">Stuffed Kulcha (Masala / Paneer)</div></div><div class="mip">₹ 70</div></div>
+      <div class="mi"><div><div class="min">Laccha Paratha</div></div><div class="mip">₹ 50</div></div>
+      <div class="mi"><div><div class="min">Naan (Plain)</div></div><div class="mip">₹ 45</div></div>
+      <div class="mi"><div><div class="min">Naan (Butter)</div></div><div class="mip">₹ 55</div></div>
+      <div class="mi"><div><div class="min">Naan (Garlic)</div></div><div class="mip">₹ 70</div></div>
+      <div class="mi"><div><div class="min">Naan (Cheese Garlic)</div></div><div class="mip">₹ 90</div></div>
+    </div>
+    <div class="msec b">🥗 Raita & Salad</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Green Salad</div></div><div class="mip">₹ 50</div></div>
+      <div class="mi"><div><div class="min">Onion Salad</div></div><div class="mip">₹ 40</div></div>
+      <div class="mi"><div><div class="min">Plain Curd</div></div><div class="mip">₹ 50</div></div>
+      <div class="mi"><div><div class="min">Raita (Mix / Pineapple)</div></div><div class="mip">₹ 60</div></div>
+      <div class="mi"><div><div class="min">Roasted Papad</div></div><div class="mip">₹ 30</div></div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="cat-rice">
+    <div class="msec b">🍚 Rice</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Steamed Rice</div></div><div class="mip">₹ 110</div></div>
+      <div class="mi"><div><div class="min">Jeera Rice</div></div><div class="mip">₹ 150</div></div>
+      <div class="mi"><div><div class="min">Veg Pulao</div></div><div class="mip">₹ 180</div></div>
+      <div class="mi"><div><div class="min">Kashmiri Pulao</div></div><div class="mip">₹ 200</div></div>
+      <div class="mi"><div><div class="min">Peas Pulao</div></div><div class="mip">₹ 180</div></div>
+    </div>
+    <div class="msec b">🫘 Dal</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Yellow Dal Fry / Tadka</div></div><div class="mip">₹ 150</div></div>
+      <div class="mi"><div><div class="min">Yellow Dal Tadka</div></div><div class="mip">₹ 160</div></div>
+      <div class="mi"><div><div class="min">Dal Makhani</div></div><div class="mip">₹ 210</div></div>
+    </div>
+    <div class="msec r">🍛 Biryani</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Chicken Dum Biryani</div></div><div class="mip">₹ 220</div></div>
+      <div class="mi"><div><div class="min">Mutton Dum Biryani</div></div><div class="mip">₹ 300</div></div>
+    </div>
+    <div class="msec b">🍜 Noodles & Fried Rice (Chinese)</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">Hakka Noodles</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Schezwan Noodles</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Burnt Coriander Noodles</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Mie Goreng Noodles</div></div><div class="mvars"><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 210</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 240</span></div></div></div>
+      <div class="mi"><div><div class="min">Pan Fried Noodles (Hot / Butter Garlic Sauce)</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 170</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 240</span></div></div></div>
+      <div class="mi"><div><div class="min">Fried Rice</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Schezwan Fried Rice</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Burnt Coriander Fried Rice</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Honkong Fried Rice</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 160</span></div><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 200</span></div><div class="mvar"><span class="mvl">Egg</span><span class="mvp">₹ 180</span></div><div class="mvar"><span class="mvl">Mix</span><span class="mvp">₹ 230</span></div></div></div>
+      <div class="mi"><div><div class="min">Nasi Goreng (Non-Veg)</div></div><div class="mip">₹ 250</div></div>
+    </div>
+  </div>
+
+  <div class="mpanel" id="cat-side">
+    <div class="msec b">🍢 Side Dishes — Various Sauces (Veg / Non-Veg)</div>
+    <div class="mgrid">
+      <div class="mi"><div><div class="min">In Hot Garlic Sauce</div></div><div class="mvars"><div class="mvar"><span class="mvl">Assorted Veg</span><span class="mvp">₹ 199</span></div><div class="mvar"><span class="mvl">Chicken 6pcs</span><span class="mvp">₹ 260</span></div><div class="mvar"><span class="mvl">Fish 6pcs</span><span class="mvp">₹ 320</span></div></div></div>
+      <div class="mi"><div><div class="min">In Chilli Oyster Sauce</div></div><div class="mvars"><div class="mvar"><span class="mvl">Paneer 6pcs</span><span class="mvp">₹ 270</span></div><div class="mvar"><span class="mvl">Fish 6pcs</span><span class="mvp">₹ 330</span></div></div></div>
+      <div class="mi"><div><div class="min">In Hunan Sauce</div></div><div class="mvars"><div class="mvar"><span class="mvl">Assorted Veg</span><span class="mvp">₹ 210</span></div><div class="mvar"><span class="mvl">Chicken 6pcs</span><span class="mvp">₹ 270</span></div><div class="mvar"><span class="mvl">Prawn 6pcs</span><span class="mvp">₹ 430</span></div></div></div>
+      <div class="mi"><div><div class="min">In Spicy Sriracha Sauce</div></div><div class="mvars"><div class="mvar"><span class="mvl">Cottage Cheese 6pcs</span><span class="mvp">₹ 270</span></div><div class="mvar"><span class="mvl">Fish 6pcs</span><span class="mvp">₹ 330</span></div></div></div>
+      <div class="mi"><div><div class="min">In Chilli Sauce</div></div><div class="mvars"><div class="mvar"><span class="mvl">Paneer 6pcs</span><span class="mvp">₹ 250</span></div><div class="mvar"><span class="mvl">Fish 6pcs</span><span class="mvp">₹ 320</span></div></div></div>
+      <div class="mi"><div><div class="min">In Butter Garlic Sauce</div></div><div class="mvars"><div class="mvar"><span class="mvl">Assorted Veg</span><span class="mvp">₹ 199</span></div><div class="mvar"><span class="mvl">Chicken 6pcs</span><span class="mvp">₹ 250</span></div><div class="mvar"><span class="mvl">Prawn 6pcs</span><span class="mvp">₹ 430</span></div></div></div>
+      <div class="mi"><div><div class="min">Kung Pao Chicken (6pcs)</div></div><div class="mip">₹ 260</div></div>
+      <div class="mi"><div><div class="min">Cottage Cheese (6pcs)</div></div><div class="mvars"><div class="mvar"><span class="mvl">Veg</span><span class="mvp">₹ 260</span></div><div class="mvar"><span class="mvl">Prawn 6pcs</span><span class="mvp">₹ 430</span></div></div></div>
+      <div class="mi"><div><div class="min">Chicken (6pcs)</div></div><div class="mvars"><div class="mvar"><span class="mvl">Chicken</span><span class="mvp">₹ 270</span></div><div class="mvar"><span class="mvl">Prawn 6pcs</span><span class="mvp">₹ 430</span></div></div></div>
+    </div>
+  </div>
+
+  <p class="mnote rev">✦ 5% GST applicable on all items · Please allow 20 minutes for better service ✦</p>
+</section>
+
+<section id="hours">
+  <div class="iwrap">
+    <div class="rev">
+      <p class="slbl2">When to visit</p>
+      <h2 class="stit" style="font-size:clamp(28px,3.5vw,42px);">Hours & <em>Days</em></h2>
+      <div class="opill"><span class="odot"></span>Open Today</div>
+      <table class="htbl">
+        <tr class="tod"><td>Tuesday ★</td><td>12:00 PM – 10:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>12:00 PM – 10:00 PM</td></tr>
+        <tr><td>Thursday</td><td>12:00 PM – 10:00 PM</td></tr>
+        <tr><td>Friday</td><td>12:00 PM – 10:00 PM</td></tr>
+        <tr><td>Saturday</td><td>12:00 PM – 10:00 PM</td></tr>
+        <tr><td>Sunday</td><td>12:00 PM – 10:00 PM</td></tr>
+        <tr><td>Monday</td><td>12:00 PM – 10:00 PM</td></tr>
+      </table>
+      <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;color:rgba(245,237,224,.26);text-transform:uppercase;margin-top:14px;">* Hours may differ on public holidays</p>
+    </div>
+    <div class="rev">
+      <p class="slbl2">Where to find us</p>
+      <h2 class="stit" style="font-size:clamp(28px,3.5vw,42px);">Find <em>Maati</em></h2>
+      <div class="acard">
+        <p class="alm">📍 Inside Kalyani Stadium</p>
+        <p class="atxt">B 11, Block B<br>Kalyani Stadium, beside Immersion Ghat<br>Opposite Court<br>Kalyani, West Bengal — 741235</p>
+        <a href="https://maps.google.com/?q=Maati+Art+Cafe+Kalyani+Stadium+West+Bengal" target="_blank" class="mlink">→ Open in Google Maps</a>
+      </div>
+      <div style="margin-top:24px;padding:20px;border:1px solid rgba(196,113,74,.10);background:rgba(196,113,74,.04);">
+        <p class="alm" style="margin-bottom:9px;">🏟️ Nearby landmarks</p>
+        <p style="font-size:15px;color:rgba(245,237,224,.48);line-height:1.8;font-style:italic;">Immersion Ghat · Kalyani Court Complex · Kalyani Stadium Gate</p>
+      </div>
+      <div class="srow">
+        <a href="https://www.instagram.com/maatiartcafe/" target="_blank" class="sbtn">📸 @maatiartcafe</a>
+        <a href="https://www.facebook.com/p/MAATI-ART-CAFE-61575665667391/" target="_blank" class="sbtn">👍 Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vwrap" id="vibe">
+  <div style="text-align:center;" class="rev">
+    <p class="slbl2">Why people keep coming back</p>
+    <h2 class="stit" style="font-size:clamp(32px,4vw,50px);">The <em>Maati</em> Experience</h2>
+  </div>
+  <div class="vgrid">
+    <div class="vc rev"><span class="vico">🎨</span><div class="vt">Art at Every Corner</div><p class="vx">Art-themed interiors that spark creativity and inspire calm.</p></div>
+    <div class="vc rev"><span class="vico">🍽️</span><div class="vt">Multi-Cuisine Heaven</div><p class="vx">Chinese · Indian · Tandoor · Biryani · Barista — all under one roof.</p></div>
+    <div class="vc rev"><span class="vico">🌳</span><div class="vt">Stadium Green Escape</div><p class="vx">Inside Kalyani Stadium, beside the serene ghat — nature frames every meal.</p></div>
+    <div class="vc w rev"><span class="vico">✨</span><div><div class="vt">Kalyani's Art & Dining Destination</div><p class="vx">Whether you're a student, a foodie, a couple, or a family — Maati Art Cafe welcomes you. Escape into a world of art, flavors, and tranquility. Come as you are. Leave inspired.</p></div></div>
+    <div class="vc rev"><span class="vico">☕</span><div class="vt">Dedicated Barista Bar</div><p class="vx">Espresso, cold brews, frappes, mocktails — your perfect cup, crafted with care.</p></div>
+  </div>
+</section>
+
+<section class="testi-wrap" id="testimonials">
+  <div class="testi-hdr rev">
+    <p class="testi-sub">Customer</p>
+    <h2 class="testi-tit">Testimonials</h2>
+    <div class="testi-rating">
+      <strong>EXCELLENT</strong>
+      <span class="testi-stars">★★★★★</span>
+      <span style="opacity: 0.6;">Based on Google reviews</span>
+    </div>
+  </div>
+  
+  <div class="testi-scroll rev">
+    <div class="testi-item">
+      <img src="PASTE_BASE64_STRING_FOR_REVIEW_1_HERE" alt="Customer Review">
+      </div>
+    <div class="testi-item">
+      <img src="PASTE_BASE64_STRING_FOR_REVIEW_2_HERE" alt="Customer Review">
+    </div>
+    <div class="testi-item">
+      <img src="PASTE_BASE64_STRING_FOR_REVIEW_3_HERE" alt="Customer Review">
+    </div>
+    <div class="testi-item">
+      <img src="PASTE_BASE64_STRING_FOR_REVIEW_4_HERE" alt="Customer Review">
+    </div>
+    <div class="testi-item">
+      <img src="PASTE_BASE64_STRING_FOR_REVIEW_5_HERE" alt="Customer Review">
+    </div>
+  </div>
+</section>
+
+<section class="am-wrap" id="amenities">
+  <div class="am-hdr rev">
+    <p class="slbl2">Everything you need to know</p>
+    <h2 class="stit" style="font-size:clamp(28px,3.5vw,42px);">Amenities & <em>Offerings</em></h2>
+  </div>
+  <div class="am-grid rev">
+    <div class="am-cat">
+      <h3 class="am-tit">Accessibility</h3>
+      <ul class="am-list">
+        <li>Wheelchair-accessible car park</li>
+        <li>Wheelchair-accessible entrance</li>
+        <li>Wheelchair-accessible seating</li>
+        <li>Wheelchair-accessible toilet</li>
+        <li>Assistive hearing loop</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">Service Options</h3>
+      <ul class="am-list">
+        <li>Outdoor seating</li>
+        <li>Delivery</li>
+        <li>Takeaway</li>
+        <li>Dine-in</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">Highlights</h3>
+      <ul class="am-list">
+        <li>Fireplace</li>
+        <li>Great coffee & tea selection</li>
+        <li>Great dessert</li>
+        <li>Live music</li>
+        <li>Rooftop seating</li>
+        <li>Sport</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">Offerings</h3>
+      <ul class="am-list">
+        <li>All you can eat</li>
+        <li>Halal food</li>
+        <li>Organic dishes</li>
+        <li>Quick bite & Small plates</li>
+        <li>Salad bar</li>
+        <li>Vegan & Vegetarian options</li>
+        <li>Spirits</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">Dining Options</h3>
+      <ul class="am-list">
+        <li>Breakfast & Brunch</li>
+        <li>Lunch & Dinner</li>
+        <li>Catering</li>
+        <li>Counter service</li>
+        <li>Dessert</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">Atmosphere & Crowd</h3>
+      <ul class="am-list">
+        <li>Casual, Cozy & Quiet</li>
+        <li>Romantic & Trendy</li>
+        <li>Family & LGBTQ+ friendly</li>
+        <li>Tourists & University students</li>
+        <li>Groups welcome</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">Children</h3>
+      <ul class="am-list">
+        <li>Good for kids</li>
+        <li>Good for kids birthday</li>
+        <li>Has changing table(s)</li>
+        <li>High chairs</li>
+        <li>Kids' menu</li>
+      </ul>
+    </div>
+    <div class="am-cat">
+      <h3 class="am-tit">More Info</h3>
+      <ul class="am-list">
+        <li><strong>Parking:</strong> Free & Paid lots, Free street, Plenty available</li>
+        <li><strong>Amenities:</strong> Gender-neutral toilets, Restrooms, Free Wi-Fi</li>
+        <li><strong>Planning:</strong> Accepts reservations</li>
+        <li><strong>Pets:</strong> Dogs allowed outside</li>
+        <li><strong>Payments:</strong> Credit/Debit cards, Google Pay, NFC</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fin">
+    <div>
+      <img src="PASTE_BASE64_STRING_FOR_LOGO_HERE" alt="Maati Art Cafe Logo" class="flogo-img">
+      <div class="flogo">Maati <em>Art</em><br>Cafe</div>
+      <p class="ftag">Escape into a world of Art, flavors, and tranquility. A multi-cuisine restaurant & art cafe in Kalyani, West Bengal.</p>
+    </div>
+    <div class="fcol">
+      <p class="fct">Navigate</p>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Hours & Location</a></li>
+        <li><a href="#vibe">Experience</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <p class="fct">Connect</p>
+      <ul>
+        <li><a href="https://www.instagram.com/maatiartcafe/" target="_blank">Instagram @maatiartcafe</a></li>
+        <li><a href="https://www.facebook.com/p/MAATI-ART-CAFE-61575665667391/" target="_blank">Facebook</a></li>
+        <li><a href="https://maps.google.com/?q=Maati+Art+Cafe+Kalyani+Stadium+West+Bengal" target="_blank">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <span class="fcopy">© 2025 Maati Art Cafe, Kalyani — All Rights Reserved</span>
+    <span class="fcopy">Sip · Savor · Create</span>
+  </div>
+</footer>
+
+<script>
+  const c=document.getElementById('c'),cr=document.getElementById('cr');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px';});
+  (function t(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(t);})();
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>70));
+  const obs=new IntersectionObserver((e)=>{e.forEach((x,i)=>{if(x.isIntersecting){setTimeout(()=>x.target.classList.add('vis'),i*65);obs.unobserve(x.target);}});},{threshold:.08});
+  document.querySelectorAll('.rev').forEach(r=>obs.observe(r));
+  function sc(id,btn){document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.cbtn').forEach(b=>b.classList.remove('active'));document.getElementById('cat-'+id).classList.add('active');btn.classList.add('active');}
+</script>
+</body>
+</html>
